@@ -7,6 +7,18 @@
 TAX = 0.06          # PA sales tax
 DISCOUNT = 0.10     # loyalty members save 10%
 
+
+def calculate_order_total(order):
+    order_subtotal = order["qty"] * order["price"]
+    if order["member"]:
+        order_subtotal -= order_subtotal * DISCOUNT
+    return order_subtotal + order_subtotal * TAX
+
+
+def calculate_average_order_value(grand_total, order_count):
+    return grand_total / order_count
+
+
 orders = [
     {"id": 101, "customer": "Ava Nguyen",  "item": "Coffee Beans 1lb", "qty": 3, "price": 12.50, "member": True,  "address": "12 Rose St"},
     {"id": 102, "customer": "Ben Carter",  "item": "Cold Brew Kit",    "qty": 1, "price": 34.99, "member": False, "address": "8 Hill Ave"},
@@ -23,24 +35,20 @@ inventory = [
 
 # ---------- Daily totals ----------
 grand_total = 0
-for o in orders:
-    subtotal = o["qty"] * o["price"]
-    if o["member"]:
-        total = subtotal - subtotal * DISCOUNT
-    else:
-        total = subtotal
-    total = total + total * TAX
-    grand_total = grand_total + total
-    print("Order", o["id"], "-", o["customer"], "- $" + str(round(total, 2)))
+for order in orders:
+    order_total = calculate_order_total(order)
+    grand_total = grand_total + order_total
+    print("Order", order["id"], "-", order["customer"], "- $" + str(round(order_total, 2)))
 
 print("Grand total: $" + str(round(grand_total, 2)))
-print("Average order: $" + str(round(grand_total / (len(orders)), 2)))
+average_order_value = calculate_average_order_value(grand_total, len(orders))
+print("Average order: $" + str(round(average_order_value, 2)))
 
 # ---------- Receipts ----------
 print()
 print("--- Receipts ---")
-for o in orders:
-    print("Ship to:", o["customer"], ",", o["address"])
+for order in orders:
+    print("Ship to:", order["customer"], ",", order["address"])
 
 # ---------- Low stock report ----------
 print()

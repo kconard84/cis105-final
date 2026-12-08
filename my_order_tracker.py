@@ -26,6 +26,11 @@ orders = [
     {"id": 104, "customer": "Dan Okafor",  "item": "French Press",     "qty": 1, "price": 27.00, "member": False, "address": "9 Elm Blvd"},
 ]
 
+
+def find_orders(customer):
+    return [order for order in orders if order["customer"] == customer]
+
+
 inventory = [
     {"item": "Coffee Beans 1lb",   "stock": 42, "reorder_at": 10},
     {"item": "Cold Brew Kit",      "stock": 15, "reorder_at": 5},
@@ -44,6 +49,14 @@ print("Grand total: $" + str(round(grand_total, 2)))
 average_order_value = calculate_average_order_value(grand_total, len(orders))
 print("Average order: $" + str(round(average_order_value, 2)))
 
+# ---------- Customer order search ----------
+print()
+customer_to_find = "Ava Nguyen"
+customer_orders = find_orders(customer_to_find)
+print("Orders for", customer_to_find, ":")
+for order in customer_orders:
+    print("Order", order["id"], "-", order["item"])
+
 # ---------- Receipts ----------
 print()
 print("--- Receipts ---")
@@ -52,6 +65,7 @@ for order in orders:
 
 # ---------- Low stock report ----------
 print()
+
 print("--- Low Stock ---")
 found = False
 for i in range(len(inventory)):
